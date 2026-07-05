@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ahmed Lachiheb — Embedded Software Engineer</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap');
+
+:root{
+  --mask:      #0F2117;
+  --mask-2:    #16301F;
+  --mask-3:    #1D3B27;
+  --copper:    #C68958;
+  --copper-hi: #E4AC70;
+  --silk:      #ECE8DC;
+  --silk-dim:  #8FA093;
+  --via:       #3E5A46;
+  --danger-led:#E0895E;
+}
+
+*{margin:0;padding:0;box-sizing:border-box;}
+
+body{
+  background:var(--mask);
+  color:var(--silk);
+  font-family:'IBM Plex Sans', sans-serif;
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+  background-image:
+    radial-gradient(circle at 1px 1px, rgba(198,137,88,0.07) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+.mono{font-family:'JetBrains Mono', ui-monospace, monospace;}
+
+a{color:var(--copper-hi); text-decoration:none;}
+a:hover{text-decoration:underline;}
+a:focus-visible, button:focus-visible{outline:2px solid var(--copper-hi); outline-offset:3px;}
+
+::selection{background:var(--copper); color:var(--mask);}
+
+/* ---------- layout shell ---------- */
+.sheet{
+  max-width:920px;
+  margin:0 auto;
+  padding:0 32px;
+  position:relative;
+}
+
+/* the copper trace running down the page */
+.trace{
+  position:absolute;
+  left:0;
+  top:0;
+  bottom:0;
+  width:2px;
+  background:linear-gradient(to bottom, transparent, var(--via) 4%, var(--via) 96%, transparent);
+}
+@media (min-width:760px){
+  .trace{left:-40px;}
+}
+.trace .pulse{
+  position:absolute;
+  left:-3px;
+  width:8px; height:8px;
+  border-radius:1px;
+  background:var(--copper-hi);
+  box-shadow:0 0 12px 2px rgba(228,172,112,0.8);
+  animation:travel 7s linear infinite;
+}
+@keyframes travel{
+  0%{ top:-2%; opacity:0; }
+  6%{ opacity:1; }
+  94%{ opacity:1; }
+  100%{ top:102%; opacity:0; }
+}
+@media (prefers-reduced-motion: reduce){
+  .trace .pulse{ animation:none; opacity:0; }
+}
+
+.via{
+  position:absolute;
+  left:-4px;
+  width:10px; height:10px;
+  background:var(--mask);
+  border:2px solid var(--copper);
+  transform:rotate(45deg);
+}
+@media (min-width:760px){ .via{ left:-44px; } }
+
+/* ---------- top label strip ---------- */
+.board-id{
+  padding:14px 32px;
+  border-bottom:1px dashed var(--via);
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  font-size:11px;
+  letter-spacing:0.12em;
+  color:var(--silk-dim);
+  text-transform:uppercase;
+}
+.board-id span.tag{color:var(--copper-hi);}
+
+/* ---------- hero ---------- */
+.hero{
+  position:relative;
+  padding:76px 0 64px;
+}
+.hero .eyebrow{
+  font-size:12px;
+  letter-spacing:0.18em;
+  text-transform:uppercase;
+  color:var(--copper);
+  display:flex;
+  align-items:center;
+  gap:10px;
+  margin-bottom:22px;
+}
+.hero .eyebrow::before{
+  content:"";
+  width:18px; height:1px;
+  background:var(--copper);
+  display:inline-block;
+}
+.hero h1{
+  font-family:'JetBrains Mono', monospace;
+  font-weight:800;
+  font-size:clamp(2.2rem, 6vw, 3.6rem);
+  letter-spacing:-0.01em;
+  color:var(--silk);
+  line-height:1.05;
+}
+.hero h1 .lname{color:var(--copper-hi);}
+.hero .role{
+  margin-top:16px;
+  font-size:1.15rem;
+  color:var(--silk-dim);
+  max-width:60ch;
+}
+.hero .role strong{color:var(--silk); font-weight:600;}
+
+.contact-row{
+  margin-top:36px;
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px 14px;
+}
+.contact-row a, .contact-row span{
+  font-family:'JetBrains Mono', monospace;
+  font-size:12.5px;
+  padding:8px 12px;
+  border:1px solid var(--via);
+  border-radius:2px;
+  color:var(--silk-dim);
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+}
+.contact-row a:hover{
+  border-color:var(--copper);
+  color:var(--copper-hi);
+  text-decoration:none;
+}
+.contact-row .dot{width:6px;height:6px;background:var(--copper); flex:none;}
+
+/* ---------- section scaffolding ---------- */
+section{
+  position:relative;
+  padding:52px 0;
+  border-bottom:1px dashed var(--via);
+}
+section:last-of-type{border-bottom:none;}
+
+.sec-head{
+  display:flex;
+  align-items:baseline;
+  gap:14px;
+  margin-bottom:28px;
+}
+.sec-head .idx{
+  font-family:'JetBrains Mono', monospace;
+  font-size:12px;
+  color:var(--copper);
+  background:var(--mask-2);
+  border:1px solid var(--via);
+  padding:3px 8px;
+}
+.sec-head h2{
+  font-family:'JetBrains Mono', monospace;
+  font-size:1.05rem;
+  letter-spacing:0.06em;
+  text-transform:uppercase;
+  color:var(--silk);
+}
+.sec-head .rule{
+  flex:1;
+  height:1px;
+  background:repeating-linear-gradient(to right, var(--via) 0 4px, transparent 4px 8px);
+}
+
+/* general description */
+.desc-block{
+  background:var(--mask-2);
+  border:1px solid var(--via);
+  padding:26px 28px;
+  font-size:0.98rem;
+  color:var(--silk-dim);
+  border-radius:2px;
+}
+.desc-block strong{color:var(--silk);}
+
+/* ---------- skills / pin config ---------- */
+.pin-table{
+  display:grid;
+  gap:18px;
+}
+.pin-row{
+  display:grid;
+  grid-template-columns: 130px 1fr;
+  gap:18px;
+  align-items:start;
+}
+@media (max-width:600px){
+  .pin-row{grid-template-columns:1fr;}
+}
+.pin-label{
+  font-family:'JetBrains Mono', monospace;
+  font-size:11px;
+  letter-spacing:0.08em;
+  text-transform:uppercase;
+  color:var(--copper);
+  padding-top:6px;
+}
+.chip-set{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+}
+.chip{
+  font-family:'JetBrains Mono', monospace;
+  font-size:12.5px;
+  padding:6px 11px;
+  background:var(--mask-2);
+  border:1px solid var(--via);
+  color:var(--silk);
+  border-radius:2px;
+  transition:border-color .15s, color .15s;
+}
+.chip:hover{border-color:var(--copper); color:var(--copper-hi);}
+
+/* ---------- experience timeline ---------- */
+.job{
+  position:relative;
+  padding-left:28px;
+  margin-bottom:40px;
+}
+.job:last-child{margin-bottom:0;}
+.job::before{
+  content:"";
+  position:absolute;
+  left:0; top:6px;
+  width:9px; height:9px;
+  background:var(--mask);
+  border:2px solid var(--copper);
+  border-radius:50%;
+}
+.job::after{
+  content:"";
+  position:absolute;
+  left:4px; top:20px; bottom:-40px;
+  width:1px;
+  background:var(--via);
+}
+.job:last-child::after{display:none;}
+
+.job-head{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:space-between;
+  gap:8px 20px;
+  margin-bottom:6px;
+}
+.job-title{font-size:1.05rem; font-weight:600; color:var(--silk);}
+.job-org{color:var(--copper-hi); font-weight:500;}
+.job-date{
+  font-family:'JetBrains Mono', monospace;
+  font-size:12px;
+  color:var(--silk-dim);
+  white-space:nowrap;
+  padding-top:3px;
+}
+.job ul{
+  margin-top:10px;
+  padding-left:0;
+  list-style:none;
+}
+.job li{
+  position:relative;
+  padding-left:18px;
+  margin-bottom:8px;
+  color:var(--silk-dim);
+  font-size:0.94rem;
+}
+.job li::before{
+  content:"›";
+  position:absolute;
+  left:0;
+  color:var(--copper);
+}
+
+/* ---------- projects ---------- */
+.modules{
+  display:grid;
+  gap:16px;
+}
+.module{
+  background:var(--mask-2);
+  border:1px solid var(--via);
+  border-left:3px solid var(--copper);
+  padding:22px 24px;
+  border-radius:2px;
+}
+.module h3{
+  font-family:'JetBrains Mono', monospace;
+  font-size:0.95rem;
+  color:var(--silk);
+  margin-bottom:10px;
+  letter-spacing:0.01em;
+}
+.module ul{list-style:none;}
+.module li{
+  position:relative;
+  padding-left:16px;
+  margin-bottom:6px;
+  font-size:0.92rem;
+  color:var(--silk-dim);
+}
+.module li::before{
+  content:"–";
+  position:absolute;
+  left:0;
+  color:var(--via);
+}
+
+/* ---------- training / education grid ---------- */
+.twocol{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:28px;
+}
+@media (max-width:680px){ .twocol{grid-template-columns:1fr;} }
+
+.card{
+  border:1px solid var(--via);
+  padding:22px 24px;
+  border-radius:2px;
+}
+.card h3{
+  font-size:1rem;
+  color:var(--silk);
+  margin-bottom:4px;
+}
+.card .sub{
+  font-family:'JetBrains Mono', monospace;
+  font-size:11.5px;
+  color:var(--copper-hi);
+  text-transform:uppercase;
+  letter-spacing:0.05em;
+}
+.card .date{
+  font-family:'JetBrains Mono', monospace;
+  font-size:11.5px;
+  color:var(--silk-dim);
+  margin:6px 0 12px;
+}
+.card ul{list-style:none;}
+.card li{
+  position:relative;
+  padding-left:16px;
+  margin-bottom:7px;
+  font-size:0.9rem;
+  color:var(--silk-dim);
+}
+.card li::before{content:"–"; position:absolute; left:0; color:var(--via);}
+
+.stamp{
+  margin-top:14px;
+  padding-top:12px;
+  border-top:1px dashed var(--via);
+  font-family:'JetBrains Mono', monospace;
+  font-size:10.5px;
+  color:var(--silk-dim);
+  letter-spacing:0.03em;
+}
+
+/* ---------- languages / community footer ---------- */
+.meta-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:28px;
+}
+@media (max-width:680px){ .meta-grid{grid-template-columns:1fr;} }
+
+.bar-item{margin-bottom:14px;}
+.bar-item:last-child{margin-bottom:0;}
+.bar-label{
+  display:flex;
+  justify-content:space-between;
+  font-family:'JetBrains Mono', monospace;
+  font-size:11.5px;
+  color:var(--silk-dim);
+  margin-bottom:5px;
+  text-transform:uppercase;
+  letter-spacing:0.05em;
+}
+.bar-track{
+  height:6px;
+  background:var(--mask-2);
+  border:1px solid var(--via);
+}
+.bar-fill{
+  height:100%;
+  background:linear-gradient(to right, var(--via), var(--copper));
+}
+
+.tag-list{list-style:none;}
+.tag-list li{
+  position:relative;
+  padding-left:16px;
+  margin-bottom:9px;
+  font-size:0.92rem;
+  color:var(--silk-dim);
+}
+.tag-list li::before{content:"›"; position:absolute; left:0; color:var(--copper);}
+.tag-list strong{color:var(--silk); font-weight:500;}
+
+/* ---------- footer ---------- */
+footer{
+  padding:40px 0 60px;
+  text-align:center;
+}
+footer .sign{
+  font-family:'JetBrains Mono', monospace;
+  font-size:11px;
+  color:var(--silk-dim);
+  letter-spacing:0.08em;
+}
+footer .sign span{color:var(--copper);}
+</style>
+</head>
+<body>
+
+<div class="board-id">
+  <span>REV&nbsp;2026.07&nbsp;·&nbsp;EL AOUINA, TUNIS, TN</span>
+  <span class="tag">PART&nbsp;NO. AL-EMB-SW-01</span>
+</div>
+
+<div class="sheet">
+  <div class="trace"><div class="pulse"></div></div>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="eyebrow">Component Datasheet</div>
+    <h1>AHMED<br><span class="lname">LACHIHEB</span></h1>
+    <p class="role">
+      <strong>Embedded Software Engineer</strong> — five years designing and shipping
+      firmware for microcontroller-based systems, from bare-metal drivers to
+      cloud-connected LoRa and cellular networks.
+    </p>
+    <div class="contact-row">
+      <a href="mailto:lachihebahmed565@gmail.com"><span class="dot"></span>lachihebahmed565@gmail.com</a>
+      <a href="tel:+21656609330"><span class="dot"></span>+216 56 609 330</a>
+      <a href="https://linkedin.com/in/Ahmed-lachiheb" target="_blank" rel="noopener"><span class="dot"></span>linkedin.com/in/Ahmed-lachiheb</a>
+      <span><span class="dot"></span>El Aouina, Tunis, Tunisia</span>
+    </div>
+  </div>
+
+  <!-- GENERAL DESCRIPTION -->
+  <section>
+    <div class="via" style="top:52px;"></div>
+    <div class="sec-head">
+      <span class="idx">§1</span>
+      <h2>General Description</h2>
+      <div class="rule"></div>
+    </div>
+    <div class="desc-block">
+      Results-driven embedded software engineer with over <strong>5 years of experience</strong>
+      designing and deploying robust firmware for microcontroller-based systems. Proficient in
+      real-time operating systems, hardware/software co-debugging, and performance optimization,
+      with a strong record of delivering complex engineering projects on schedule through
+      effective cross-functional collaboration.
+    </div>
+  </section>
+
+  <!-- PIN CONFIGURATION / SKILLS -->
+  <section>
+    <div class="via" style="top:52px;"></div>
+    <div class="sec-head">
+      <span class="idx">§2</span>
+      <h2>Pin Configuration — Skills</h2>
+      <div class="rule"></div>
+    </div>
+    <div class="pin-table">
+      <div class="pin-row">
+        <div class="pin-label">Languages</div>
+        <div class="chip-set">
+          <span class="chip">C</span><span class="chip">C++</span>
+          <span class="chip">Python</span><span class="chip">MicroPython</span>
+        </div>
+      </div>
+      <div class="pin-row">
+        <div class="pin-label">Tools</div>
+        <div class="chip-set">
+          <span class="chip">STM32CubeIDE</span><span class="chip">STM32CubeMX</span>
+          <span class="chip">TouchGFX</span><span class="chip">MATLAB</span>
+          <span class="chip">NI LabVIEW</span><span class="chip">NI Vision Builder</span>
+        </div>
+      </div>
+      <div class="pin-row">
+        <div class="pin-label">Platforms</div>
+        <div class="chip-set">
+          <span class="chip">STM32</span><span class="chip">ESP32</span>
+          <span class="chip">Raspberry Pi</span><span class="chip">Arduino</span>
+          <span class="chip">Linux</span>
+        </div>
+      </div>
+      <div class="pin-row">
+        <div class="pin-label">Protocols</div>
+        <div class="chip-set">
+          <span class="chip">UART</span><span class="chip">SPI</span>
+          <span class="chip">I2C</span><span class="chip">RS485</span>
+          <span class="chip">RS232</span><span class="chip">LoRa</span>
+          <span class="chip">Cellular (BG96)</span><span class="chip">Bluetooth / BLE</span>
+          <span class="chip">Modbus RTU</span><span class="chip">Modbus TCP</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section>
+    <div class="via" style="top:52px;"></div>
+    <div class="sec-head">
+      <span class="idx">§3</span>
+      <h2>Operating History</h2>
+      <div class="rule"></div>
+    </div>
+
+    <div class="job">
+      <div class="job-head">
+        <div><span class="job-title">Embedded Software Engineer</span> — <span class="job-org">SoftCity, Tunisia</span></div>
+        <div class="job-date">2021.04 – 2026.03</div>
+      </div>
+      <ul>
+        <li>Developed and maintained production-grade C/C++ and MicroPython firmware for STM32 microcontrollers, ensuring reliability across multiple product lines.</li>
+        <li>Implemented UART, SPI, RS485, RS232, and I2C protocols, enabling seamless integration of sensors and actuators.</li>
+        <li>Partnered closely with hardware engineers to diagnose and resolve complex hardware-software interface issues, accelerating time-to-market.</li>
+        <li>Designed real-time algorithms using FreeRTOS to efficiently monitor and control multi-sensor networks.</li>
+        <li>Architected robust LoRa mesh networks using E22-900T30S modules for long-range, low-power communication.</li>
+        <li>Integrated BG96 cellular modules to deliver reliable cloud connectivity for remote monitoring and control.</li>
+      </ul>
+    </div>
+
+    <div class="job">
+      <div class="job-head">
+        <div><span class="job-title">Technical Engineer</span> — <span class="job-org">ALVA, Tunisia</span></div>
+        <div class="job-date">2020.10 – 2021.03</div>
+      </div>
+      <ul>
+        <li>Designed and deployed automated industrial machine-vision systems for quality control.</li>
+        <li>Optimized manufacturing assembly-line workflows to improve production efficiency.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section>
+    <div class="via" style="top:52px;"></div>
+    <div class="sec-head">
+      <span class="idx">§4</span>
+      <h2>Application Modules — Projects</h2>
+      <div class="rule"></div>
+    </div>
+    <div class="modules">
+      <div class="module">
+        <h3>Real-Time Embedded System for Multi-Sensor Monitoring &amp; Control</h3>
+        <ul>
+          <li>Built with STM32CubeIDE and FreeRTOS, integrating an LCD display, matrix keypad, multiple analog/digital sensors, and physical actuators (valves, DAC outputs).</li>
+          <li>Designed a deterministic control loop for real-time sensor processing and modular communication, ensuring high scalability and reliability in industrial environments.</li>
+        </ul>
+      </div>
+      <div class="module">
+        <h3>FTP-Based Over-the-Air (OTA) Firmware Update System</h3>
+        <ul>
+          <li>Designed and deployed an end-to-end OTA firmware update solution using the FTP protocol to dynamically retrieve remote binaries.</li>
+          <li>Leveraged the BG96 cellular module to establish secure cloud connectivity, enabling field-deployed systems to download hotfixes and update configurations remotely.</li>
+        </ul>
+      </div>
+      <div class="module">
+        <h3>LoRa Mesh Network with Master-Slave Architecture</h3>
+        <ul>
+          <li>Engineered a low-power LoRa mesh network with dynamic node discovery and registration of multiple slave nodes by a central master node.</li>
+          <li>Implemented a deterministic synchronization algorithm in which the master polls nodes periodically and tracks asynchronous delta changes.</li>
+          <li>Integrated a web interface via a BG96 cellular bridge, allowing remote operators to view telemetry and modify slave registers in real time.</li>
+        </ul>
+      </div>
+      <div class="module">
+        <h3>ESP32 Bluetooth Relay Controller with Companion Mobile App</h3>
+        <ul>
+          <li>Developed ESP32 firmware exposing control-algorithm state and a running timer over Bluetooth to a companion mobile application.</li>
+          <li>Implemented remote enable/disable control of a relay output, with the mobile app reflecting live status and countdown in real time.</li>
+          <li>Designed the BLE communication layer to keep the mobile UI synchronized with on-device state changes with minimal latency.</li>
+        </ul>
+      </div>
+      <div class="module">
+        <h3>Custom MicroPython Firmware for STM32 with Modbus TCP/RTU</h3>
+        <ul>
+          <li>Built and maintained a custom MicroPython firmware port for STM32 microcontrollers to support rapid application-level development.</li>
+          <li>Implemented Modbus RTU (serial) and Modbus TCP (Ethernet) communication stacks for interoperability with industrial PLCs and SCADA systems.</li>
+          <li>Validated master/slave register read-write operations across both transport layers for reliable field-device integration.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRAINING & EDUCATION -->
+  <section>
+    <div class="via" style="top:52px;"></div>
+    <div class="sec-head">
+      <span class="idx">§5</span>
+      <h2>Certification &amp; Education</h2>
+      <div class="rule"></div>
+    </div>
+    <div class="twocol">
+      <div class="card">
+        <div class="sub">Professional Training</div>
+        <h3>Advanced Embedded Firmware Development</h3>
+        <div class="date">2026.06</div>
+        <ul>
+          <li>Intensive specialization covering STM32 architecture, core peripherals, RTOS fundamentals, embedded C, and BSP development.</li>
+          <li>Hands-on hardware debugging, software safety standards, and code-quality control metrics.</li>
+        </ul>
+        <div class="stamp">TOOLS: Saleae Logic Analyzer · Altium Viewer · MISRA C:2012 · cyclomatic complexity · static stack analysis</div>
+      </div>
+      <div class="card">
+        <div class="sub">Engineering Degree</div>
+        <h3>Automation &amp; Electrical Engineering</h3>
+        <div class="date">National Engineering School of Gabès (ENIG), University of Gabès · 2017 – 2020</div>
+        <ul>
+          <li>National Tunisian Engineering Diploma.</li>
+        </ul>
+        <div class="stamp">PREPARATORY CYCLE — ISSAT Gabès · 2015 – 2017</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LANGUAGES & COMMUNITY -->
+  <section>
+    <div class="via" style="top:52px;"></div>
+    <div class="sec-head">
+      <span class="idx">§6</span>
+      <h2>Auxiliary Ratings</h2>
+      <div class="rule"></div>
+    </div>
+    <div class="meta-grid">
+      <div>
+        <div class="bar-item">
+          <div class="bar-label"><span>Arabic</span><span>Native</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:100%;"></div></div>
+        </div>
+        <div class="bar-item">
+          <div class="bar-label"><span>French</span><span>Fluent</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:90%;"></div></div>
+        </div>
+        <div class="bar-item">
+          <div class="bar-label"><span>English</span><span>Fluent</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:90%;"></div></div>
+        </div>
+      </div>
+      <ul class="tag-list">
+        <li><strong>President</strong> — ENIG Science Oasis Robotics Club</li>
+        <li><strong>Member</strong> — ENIG Automatic and Electrical Engineering Club</li>
+        <li><strong>Member</strong> — NATEG ENIG Club</li>
+        <li><strong>Player</strong> — ENIG Football Club</li>
+      </ul>
+    </div>
+  </section>
+
+  <footer>
+    <div class="sign">END OF DATASHEET <span>//</span> AHMED LACHIHEB <span>//</span> LAST UPDATED 2026.07</div>
+  </footer>
+</div>
+
+</body>
+</html>
